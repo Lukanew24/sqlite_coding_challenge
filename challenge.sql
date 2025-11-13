@@ -19,3 +19,24 @@ WHERE oi.product_id = p.id
   AND oi.order_id   = o.id
 GROUP BY p.category
 ORDER BY revenue DESC;
+
+-- TASK 3 — Employees Earning Above Their Department Average
+SELECT
+    e.first_name,
+    e.last_name,
+    d.name AS department_name,
+    e.salary AS employee_salary,
+    (
+        SELECT AVG(e2.salary)
+        FROM employees e2
+        WHERE e2.department_id = e.department_id
+    ) AS department_avg
+FROM employees e, departments d
+WHERE e.department_id = d.id
+  AND e.salary >
+    (
+        SELECT AVG(e2.salary)
+        FROM employees e2
+        WHERE e2.department_id = e.department_id
+    )
+ORDER BY d.name ASC, e.salary DESC;
