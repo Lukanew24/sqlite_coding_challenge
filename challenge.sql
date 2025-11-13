@@ -40,3 +40,12 @@ WHERE e.department_id = d.id
         WHERE e2.department_id = e.department_id
     )
 ORDER BY d.name ASC, e.salary DESC;
+
+-- TASK 4 — Cities with the Most Loyal (Gold) Customers
+SELECT
+    c.city,
+    COUNT(*) AS gold_customer_count
+FROM customers c
+WHERE c.loyalty_level = 'Gold'
+GROUP BY c.city
+ORDER BY gold_customer_count DESC, c.city ASC;
