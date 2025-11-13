@@ -9,3 +9,13 @@ WHERE c.id = o.customer_id
 GROUP BY c.id, c.first_name, c.last_name
 ORDER BY total_spend DESC
 LIMIT 5;
+
+-- TASK 2 — Total Revenue by Product Category
+SELECT
+    p.category,
+    SUM(oi.quantity * oi.unit_price) AS revenue
+FROM products p, order_items oi, orders o
+WHERE oi.product_id = p.id
+  AND oi.order_id   = o.id
+GROUP BY p.category
+ORDER BY revenue DESC;
